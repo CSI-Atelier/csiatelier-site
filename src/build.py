@@ -236,3 +236,5 @@ os.makedirs(f'{OUT}/img');[shutil.copy(f'{HERE}/assets/img/{x}.jpg',f'{OUT}/img/
 open(f'{OUT}/.nojekyll','w').close();open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {S}sitemap.xml\n')
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod>'+''.join(f'<image:image><image:loc>{S}images/{n}.jpg</image:loc></image:image>' for n in PICS.get(u,[]))+'</url>\n' for u in MAP)+'</urlset>\n')
 print(len(MAP),'pages')
+
+open(OUT+'/CNAME','w').write('csiatelier.com')   # tells GitHub Pages which domain this is
