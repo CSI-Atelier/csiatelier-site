@@ -1,0 +1,19 @@
+name: Publish website
+# Rebuilds docs/ from src/ and puts it live on csiatelier.com.
+# Actions > Publish website > Run workflow. Review changes on your own computer first.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 src/build.py
+      - run: |
+          git config user.name CSI-Atelier
+          git config user.email 374868880+CSI-Atelier@users.noreply.github.com
+          git add -A
+          git commit -m "Publish site" || exit 0
+          git push
