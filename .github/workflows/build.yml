@@ -1,0 +1,26 @@
+name: Build website
+# Actions > Build website > Run workflow. "staging" is hidden from search engines, "live" is not.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: choice
+        options: [staging, live]
+        default: staging
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack new source files, if a package was uploaded
+        run: if [ -f site-source.tar.gz ]; then tar xzf site-source.tar.gz && rm site-source.tar.gz; rm -rf img *.html robots.txt sitemap.xml .nojekyll; fi
+      - run: pip install pillow
+      - run: python3 src/build.py ${{ inputs.version == 'staging' && '--staging' || '' }}
+      - run: |
+          git config user.name CSI-Atelier
+          git config user.email 374868880+CSI-Atelier@users.noreply.github.com
+          git add -A
+          git commit -m "Build ${{ inputs.version }} site" || exit 0
+          git push
