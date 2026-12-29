@@ -8,7 +8,7 @@ from PIL import Image,ImageOps
 HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.environ.get('OUT') or os.path.join(HERE,'..','docs')
 STAGING='--staging' in sys.argv
 EXT='.html' if '--html' in sys.argv else ''      # --html: preview hosts without clean addresses
-S='https://csiatelier.com/';FORM='https://formspree.io/f/FORM_ID';TODAY=date.today().isoformat()
+S='https://csiatelier.com/';FORM='https://formspree.io/f/mgaydqjn';TODAY=date.today().isoformat()
 if not STAGING and 'FORM_ID' in FORM: sys.exit('Set the Formspree address in FORM before building the live site.')
 load=lambda n:json.load(open(f'{HERE}/content/{n}.json',encoding='utf-8'))
 W=load('works');SECTIONS=[(k,t,load(k)) for k,t in(('exhibitions','Exhibitions'),('essays','Essays'),('press','Press'),('placements','Placements'))]
